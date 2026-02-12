@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 // usar como teste.xxxx, caso esteja havendo conflito de código
 //import 'package:meta/meta.dart show required;
 //para utilizar apenas o required desta lib
+import 'dart:convert';
 
 String name2 = 'Rafx'; //atribuindo valor
 var name3 = 'rafx01'; //menos verboso
@@ -30,10 +31,11 @@ int sum3(int n1, int n2) => n1 + n2;
 
 @sealed //impede que essa classe seja herdada
 class UserModel {
-  String name;
-  String surname;
+  final String name;
+  final String surname;
+  final String fullName;
 
-  UserModel(this.name, this.surname)
+  UserModel(this.name, this.surname) : fullName = '$name $surname';
 }
 
 @immutable //impede que essa classe seja mutável
